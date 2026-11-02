@@ -13,14 +13,15 @@
   the run while its content was being sniffed for Seal.
 * A coverage below 10x is written with one decimal, and a trace of reads reads "under 0.1x" -- never
   "roughly 0x coverage" beside a real base count.
-* **Report tables are only as wide as their content**, in the HTML and the PDF alike, and every column is
-  left-aligned. A table stretched to the full page put unrelated amounts of air between its columns, and a
-  right-aligned number sat away from its label. In the PDF, a column now gets the width its longest value
-  asks for, and when a table is wider than the page only the columns with the most to say wrap.
+* **Report tables are only as wide as their content**, in the HTML and the PDF alike, every column is
+  left-aligned, and a rule opens and closes each table. A table stretched to the full page put unrelated
+  amounts of air between its columns, and a right-aligned number sat away from its label. In the PDF, a
+  column now gets the width its longest value asks for, and when a table is wider than the page only the
+  columns with the most to say wrap.
 * The `About ... coverage: sketching the k-mers seen at least N time(s)` log line now begins with the name
   of the sample it describes. With `--parallel`, two samples identify at once and their lines interleave
   with no way to tell whose coverage was whose.
-* 335 tests. 1.2.0 claimed 100% coverage while four lines of the depth change had none; three tests close
+* 345 tests. 1.2.0 claimed 100% coverage while four lines of the depth change had none; three tests close
   that, and the number is true again.
 
 ## 1.2.0 (2026-11-02)
@@ -105,8 +106,9 @@ than only the result.
 
 * **`brucellaid_report.html`**, written on every run (`--no-html` skips it): a summary with the samples
   grouped by what they were called and a box for a reviewer's name, date and signature; the notes,
-  warnings and errors one row each; a block per sample with **every** distance MASH measured (the closest
-  highlighted, the ones near enough to it shaded), how the species was decided and what the sequence type
+  warnings and errors one row each; a block per sample with the five closest references, and any other
+  the distance cannot separate from the first (the closest highlighted, the near ones shaded;
+  `brucellaid_mash.tsv` holds every distance), how the species was decided and what the sequence type
   contributed, the nine allele calls with the margin each had over the allele it beat, and the input files
   with their size, date and MD5; what the numbers mean; and the run itself — operator, computer, command,
   versions, and **the MD5 of every reference data file**. It prints to clean pages as it stands.
